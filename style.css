@@ -1,0 +1,49 @@
+:root {
+  --bg: #0d1117;
+  --bg-elevated: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-faint: #6e7681;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-blue: #79c0ff;
+  --font-mono: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+.slidev-page {
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+.slidev-layout {
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3 {
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.slidev-layout code {
+  font-family: var(--font-mono);
+}
+
+.terminal-prompt {
+  color: var(--accent-green);
+}
+.terminal-footer {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  font-size: 10px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}

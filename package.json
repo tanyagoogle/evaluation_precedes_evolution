@@ -1,0 +1,18 @@
+{
+  "name": "rubrics-talk-2026",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open false --port 12445",
+    "build": "slidev build",
+    "export": "slidev export",
+    "export:pptx": "slidev export --format pptx"
+  },
+  "dependencies": {
+    "@slidev/cli": "^0.49.0",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.60.0"
+  }
+}
