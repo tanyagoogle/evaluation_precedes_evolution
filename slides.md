@@ -93,12 +93,15 @@ layout: none
 </style>
 
 <!--
-# 0:00 — Opening
-"In the last twelve months, the agent stack quietly grew a new layer. Above the model, above the tools, above the scaffold — there's now an evolution loop. GEPA. ReasoningBank. OpenAI's prompt optimizer. Memory accumulation. Agent swarms. Different names, same shape: your agent now improves itself in production, without you in the loop."
+# 0:00 — Opening: agents are the floor, not the topic
+"A year ago, the work was shipping an agent that did the thing correctly once. Customer support, coding, document processing, data extraction — pick your domain. That's table stakes now.
+
+Today the work has moved one floor up. Your agent doesn't just do the thing anymore. It improves itself at doing the thing. GEPA. ReasoningBank. OpenAI's prompt optimizer. Memory accumulation. Agent swarms. Different names, same shape: your agent improves itself in production, without you in the loop."
 -->
 
 ---
 layout: none
+title: Hill-climbing on a rubric
 ---
 
 <div class="mountain-root">
@@ -108,7 +111,7 @@ layout: none
     <path d="M 80 400 L 200 330 L 280 280 L 340 220 L 390 130 L 400 80" stroke="#7ee787" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
     <line x1="400" y1="80" x2="400" y2="30" stroke="#f0883e" stroke-width="2"/>
     <polygon points="400,30 460,40 400,55" fill="#f0883e"/>
-    <text x="470" y="50" font-family="JetBrains Mono, monospace" font-size="22" fill="#f0883e" font-weight="700">judge</text>
+    <text x="470" y="50" font-family="JetBrains Mono, monospace" font-size="22" fill="#f0883e" font-weight="700">rubric</text>
     <circle cx="340" cy="220" r="9" fill="#79c0ff"/>
     <text x="318" y="252" font-family="JetBrains Mono, monospace" font-size="18" fill="#79c0ff" text-anchor="end">your agent</text>
     <line x1="40" y1="400" x2="760" y2="400" stroke="#30363d" stroke-width="1"/>
@@ -131,12 +134,13 @@ svg { width: 100%; max-height: 70vh; height: auto; }
 </style>
 
 <!--
-# 0:45 — Hill-climbing on a judge
-"Every one of those systems is doing the same thing: hill-climbing on a judge. And the judge has a fitness function. Today I want to talk about that fitness function — because nobody is looking at it, and it's where everything goes wrong."
+# 0:35 — Hill-climbing on a rubric
+"Every one of those self-improvement loops is hill-climbing on a rubric. Here is what nobody is talking about: over the last twenty months, frontier model capability climbed seven times faster than reliability. That is not a model failure. That is a rubric failure. We wrote rubrics that scored capability and ignored reliability — and the agents got exactly what we asked for. Today: how to ask for the right thing."
 -->
 
 ---
 layout: none
+title: Vague judge prompt
 ---
 
 <JudgePromptCard />
@@ -150,6 +154,7 @@ When the rubric is vague, capability gains don't disappear — they compound. Ea
 
 ---
 layout: none
+title: Thesis — Evaluation Precedes Evolution
 ---
 
 <AnchorCard variant="thesis" />
@@ -162,74 +167,13 @@ Beat. Read aloud: "Evaluation precedes evolution. Before you build the loop, bui
 
 ---
 layout: none
----
-
-<div class="evidence-root">
-  <div class="evidence-header">$ rubrics --evidence --recent</div>
-  <div class="evidence-grid">
-    <ProofPoint
-      number="1"
-      source="OpenAI"
-      title="Self-Evolving Agents cookbook"
-      big-stat="0.805 → 0.720"
-      one-liner="A reference run that regressed in one iteration."
-      detail="Their fix: revert_to_version(), baked into the reference code. Versioning is non-optional, even at OpenAI."
-    />
-    <ProofPoint
-      number="2"
-      source="ReasoningBank"
-      title="Google + UIUC, late 2025"
-      big-stat="49.7 → 44.4"
-      one-liner="Success rate drops as more memory retrieved."
-      detail="Their own Appendix C, Figure 13. Author quote: 'excessive experiences may introduce conflicts or noise.' Memory amplifies the judge."
-    />
-    <ProofPoint
-      number="3"
-      source="Princeton"
-      title="Towards a Science of Agent Reliability"
-      big-stat="0.21 / 0.03"
-      one-liner="Accuracy gained 7× faster than reliability."
-      detail="14 frontier models, 20 months. We've been measuring the wrong axis."
-    />
-  </div>
-  <div class="evidence-footer">accuracy ≠ reliability ≠ rubric-quality</div>
-</div>
-
-<style scoped>
-.evidence-root {
-  width: 100%; height: 100%;
-  background: var(--bg);
-  padding: 32px 40px;
-  box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 18px;
-  font-family: var(--font-mono); color: var(--text);
-}
-.evidence-header { color: var(--accent-green); font-size: 22px; }
-.evidence-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.evidence-footer { font-size: 20px; color: var(--text-faint); text-align: center; border-top: 1px dashed var(--border); padding-top: 16px; }
-</style>
-
-<!--
-# 4:00 — Three proof points
-"Three quick proof-points from the past year. Each one tells the same story from a different angle: the field already knows the rubric matters, even when it doesn't say so explicitly.
-One — OpenAI's own self-evolving agents cookbook. Their reference implementation for autonomous agent retraining shows a prompt regressing from 0.805 to 0.720 in a single iteration. Their fix? A revert_to_version method, baked into the reference code. The lesson is in their own example: rubric versioning is non-optional, even at OpenAI.
-Two — ReasoningBank. Google and UIUC, late 2025. A memory framework that learns from both successes and failures, judged without ground truth. It works — up to 20% relative improvement on WebArena. But buried in their own Appendix C, Figure 13, is the catch: as you retrieve more memory items, success rate drops — peak at one item (49.7%), then 46.0, 45.5, 44.4 as k climbs. Their own words: 'excessive experiences may introduce conflicts or noise.' Memory only helps as much as your judge is consistent. The rubric is doing the work. Memory just amplifies it.
-Three — Princeton's reliability paper, February 2026. They evaluated 14 frontier models across two benchmarks over 20 months. Accuracy gained at 0.21 per year. Reliability gained at 0.03 per year. A seven-times divergence. We've been measuring the wrong axis."
--->
-
----
-layout: none
+title: The framework (3-axis grid)
 ---
 
 <ReferenceCards />
 
 <!--
-# 6:00 — Reference cards (framework reveal)
+# 4:00 — Reference cards (framework reveal)
 "Here's the claim. Every agent task lives somewhere in a three-axis space. Where it lives tells you what shape the rubric has to be.
 Three axes. Verifiability — can you check correctness without a human? Horizon — how many steps before you can score anything? Stakes — what happens when the agent is wrong: recoverable, expensive, or unfixable?
 Every agent has coordinates. Most rubrics ignore at least two of them.
@@ -239,6 +183,7 @@ Take twenty seconds. Find your agent on this grid."
 
 ---
 layout: none
+title: Axis 1 — Verifiability
 ---
 
 <div class="diag-root">
@@ -248,7 +193,7 @@ layout: none
     <span class="principle">→ deterministic checks before semantic ones</span>
   </div>
 
-```mermaid {scale: 0.9}
+```mermaid {scale: 1.15}
 graph LR
     A[Invoice input] --> B{Layer 1<br/>Deterministic}
     B -->|Pass| C[Continue]
@@ -282,26 +227,41 @@ graph LR
 .prompt { color: var(--accent-green); font-size: 22px; }
 .title-hd { font-size: 32px; color: var(--text); font-weight: 600; }
 .principle { font-size: 18px; color: var(--accent-orange); margin-left: auto; }
-.diag-footer { font-size: 20px; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 16px; line-height: 1.6; }
+.diag-footer { font-size: 24px; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 16px; line-height: 1.6; }
 </style>
 
 <!--
-# 7:15 — Axis 1: Verifiability (invoice processing)
+# 5:15 — Axis 1: Verifiability (invoice processing)
+
+# SETUP (≈30s, before launching into the axis) — bridge from the cube
+"I'm going to walk one dot through all three axes — methodology, not domain. I'm picking invoice processing because it's what I work on, and every axis is vivid in regulated finance.
+
+Quick picture. A PDF lands in the system — usually an invoice, often a work authorization form alongside it, sometimes an email thread for context. A pipeline classifies the documents, extracts structured data, validates against business rules, and decides one of three things: pay it, reject it, or escalate to a human.
+
+The cost shape is asymmetric. Wrong-pay is money out the door and an audit finding. Wrong-reject is an angry vendor and manual review work. Same agent, very different blast radii.
+
+Apply the method to your own dot at the end."
+
+# AXIS 1 proper
 "Verifiability of invoice processing is split. Some things are deterministically checkable — does the ABN tax ID checksum? Do line items sum to the total? Is the vendor on our approved list? Other things aren't — did the agent correctly interpret an ambiguous service date on a work authorization form?
 For the rubric: stack deterministic checks first. Checksum, schema, calculation totals — pure Python before any LLM. The LLM judge only fires for things that genuinely can't be checked deterministically.
 Skip the deterministic layer and let the LLM judge score everything, and you'll spend tokens learning what a regex could've told you for free. Worse: the LLM judge will happily score a maths error as '8/10, looks reasonable.'"
 → Principle 1: deterministic checks before semantic ones.
+
+# AXIS 3 callback hook
+# When you reach Axis 3, open with: "Remember the asymmetry I named at the start — wrong-pay versus wrong-reject. Here's what that means for the rubric." Then go into the Axis 3 script. The seed you plant in the SETUP above pays off here.
 -->
 
 ---
 layout: none
+title: Axis 2 — Horizon
 ---
 
 <div class="horizon-root">
   <div class="diag-header">
     <span class="prompt">$</span>
     <span class="title-hd">Axis 2 — horizon</span>
-    <span class="principle">→ score failures explicitly · multi-dimensional</span>
+    <span class="principle">→ name failure modes · score at every stage</span>
   </div>
 
   <div class="pipeline">
@@ -434,15 +394,16 @@ layout: none
 </style>
 
 <!--
-# 9:00 — Axis 2: Horizon
+# 7:00 — Axis 2: Horizon
 "Horizon for invoice processing is medium-to-long. A single invoice runs through nine stages — classify, extract, validate, transform, output, audit. Each stage's output is the next stage's input. By stage 9, an error from stage 2 has compounded silently.
 For the rubric: you can't only score the final output. Score failures explicitly at every stage. Don't ask 'did the final decision come out right' — ask 'did stage 4's calculation validation actually run' and 'did stage 7's transformer use the correct taxonomy.' Named failure modes per stage.
 Without per-stage rubrics, when the final output is wrong, you have no signal about where it went wrong. Self-improving systems need that locality. A scalar score at the end is a thermometer — what you need is a dashboard."
-→ Principle 2: score failures explicitly. Principle 3: multi-dimensional.
+→ Principle 2: name failure modes — and score them at every stage.
 -->
 
 ---
 layout: none
+title: Axis 3 — Stakes
 ---
 
 <div class="stakes-root">
@@ -454,7 +415,7 @@ layout: none
 
   <div class="stakes-body">
 
-```mermaid {scale: 0.85}
+```mermaid {scale: 1.1}
 graph TD
     V[Verdict from judge] --> Q{Verdict type?}
     Q -->|Looks compliant| A[Run 1× · trust · proceed]
@@ -500,22 +461,23 @@ graph TD
   padding: 20px 24px;
   display: flex; flex-direction: column; gap: 10px;
 }
-.callout-title { font-size: 16px; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 2px; }
-.callout-bad { color: #f85149; font-size: 20px; }
-.callout-good { color: var(--accent-green); font-size: 20px; }
-.callout-note { font-size: 16px; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 4px; line-height: 1.5; }
+.callout-title { font-size: 20px; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 2px; }
+.callout-bad { color: #f85149; font-size: 25px; }
+.callout-good { color: var(--accent-green); font-size: 25px; }
+.callout-note { font-size: 19px; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 4px; line-height: 1.5; }
 </style>
 
 <!--
-# 10:30 — Axis 3: Stakes
-"Stakes here are high and asymmetric. An invoice approved that shouldn't have been — money out the door, audit finding, regulatory exposure. An invoice flagged that shouldn't have been — annoyed vendor, manual review work. Same agent, very different cost shapes.
+# 8:30 — Axis 3: Stakes
+"Remember the asymmetry I named at the start — wrong-pay versus wrong-reject. Here's what that means for the rubric. An invoice approved that shouldn't have been — money out the door, audit finding, regulatory exposure. An invoice flagged that shouldn't have been — annoyed vendor, manual review work. Same agent, very different cost shapes.
 For the rubric: asymmetric verification. A 'looks compliant' verdict gets trusted once. A 'looks like a violation' verdict gets run three times independently — only violations confirmed all three times halt the pipeline. Compliant cases have a downstream correction layer that can catch errors. Violations halt hard. Different blast radius, different verification budget.
 And the rubric has to point at a business metric, not a proxy. Our metric isn't 'compliance score above 80%' — it's 'percentage of invoices that need no manual intervention.' That's what the business cares about. Compliance score is a proxy that an agent will learn to game."
-→ Principle 4: asymmetric verification. Principle 5: tie to business metric.
+→ Principle 3: asymmetric verification. Principle 4: tie to business metric.
 -->
 
 ---
 layout: none
+title: NL2SQL — same framework, different domain
 ---
 
 <div class="nl2sql-root">
@@ -525,7 +487,7 @@ layout: none
     <span class="principle">same framework, different domain</span>
   </div>
 
-```mermaid {scale: 0.7}
+```mermaid {scale: 0.95}
 graph LR
     Q[NL question + SQL response] --> SC[SQLComparator<br/>normalize · canonicalize · compare]
     SC -->|Exact match| OK[EQUIVALENT · done]
@@ -573,23 +535,23 @@ graph LR
   border-radius: 8px;
   padding: 16px 20px;
 }
-.sc-title { font-size: 20px; color: var(--accent-orange); margin-bottom: 10px; }
+.sc-title { font-size: 24px; color: var(--accent-orange); margin-bottom: 10px; }
 .sc-sub { color: var(--text-muted); }
-table { width: 100%; border-collapse: collapse; font-size: 18px; }
-table td { padding: 5px 0; color: var(--text); }
-table td.pts { color: var(--accent-green); font-weight: 700; text-align: right; width: 60px; }
+table { width: 100%; border-collapse: collapse; font-size: 22px; }
+table td { padding: 6px 0; color: var(--text); }
+table td.pts { color: var(--accent-green); font-weight: 700; text-align: right; width: 70px; }
 .bands {
   margin-top: 12px;
   border-top: 1px dashed var(--border);
   padding-top: 10px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-muted);
   text-align: center;
 }
 </style>
 
 <!--
-# 12:00 — NL2SQL (photographable #2)
+# 10:00 — NL2SQL (photographable #2)
 "Now look at the same principles in a completely different domain. I shipped an NL2SQL evaluator to production. Two layers.
 Layer 1: a pure-Python SQLComparator. Normalize keyword case, canonicalize column names, resolve aliases, normalize quotes, collapse whitespace. If the normalized strings match exactly — EQUIVALENT, done. Zero LLM cost. Deterministic first, exactly like Layer 1 of invoice processing.
 Layer 2 fires only if Layer 1 fails. And Layer 2 isn't 'rate this 1–10.' It's a 100-point rubric across 6 weighted categories: column/table selection, operators and predicates, values and functions, logical structure, joins and subqueries, ordering and syntax. With verdict bands — EQUIVALENT at 90+, MOSTLY_CORRECT at 75+, PARTIALLY_CORRECT at 50+, MOSTLY_WRONG at 25+, COMPLETELY_WRONG below. Failures named by category, not collapsed into a scalar.
@@ -599,73 +561,89 @@ Here's the line I want you to remember: we didn't build this from the framework.
 
 ---
 layout: none
+title: Contrasts (cube returns)
 ---
 
 <ContrastPlot />
 
 <!--
-# 13:30 — Contrasts (the cube returns, three highlights)
+# 11:30 — Contrasts (the cube returns, three highlights)
 "Two more on the grid — 15 seconds each.
 Customer-support refund agent — medium verifiability, medium stakes, asymmetric cost. Lean on asymmetric verification: refund-yes is harder to undo than refund-no.
-Multi-step coding agent — variable verifiability, long horizon, high stakes in prod. All five principles matter, and your business metric isn't 'tests pass,' it's 'PR doesn't get reverted within 7 days.'
-Same five principles every time. Different weights, set by where your agent sits on this grid."
+Multi-step coding agent — variable verifiability, long horizon, high stakes in prod. All four principles matter, and your business metric isn't 'tests pass,' it's 'PR doesn't get reverted within 7 days.'
+Same four principles every time. Different weights, set by where your agent sits on this grid."
 -->
 
 ---
 layout: none
+title: Principles checklist
 ---
 
 <PrinciplesChecklist />
 
 <!--
-# 14:00 — Principles checklist (photographable #3)
-"Roll it all into a checklist you can apply this afternoon. Five things. Each came from an axis — they're consequences, not preferences.
+# 12:00 — Principles checklist (photographable #3)
+"Roll it all into a checklist you can apply this afternoon. Four things. Each one dropped out of an axis during the walkthrough — they're consequences, not preferences.
 One: deterministic checks before semantic ones.
-Two: score failures explicitly.
-Three: multi-dimensional, tied to business metrics.
-Four: version the rubric itself.
-Five: keep it cheap."
-DO NOT read the slide aloud. The audience can read. Use the time to gesture at the framework and say "and these all came from your agent's position on the grid."
+Two: name failure modes — and score them at every stage.
+Three: asymmetric verification — verdict costs aren't symmetric, so the verification budget shouldn't be either.
+Four: tie to a business metric, not a proxy."
+DO NOT read the slide aloud. The audience can read. Use the time to gesture at the three axis columns and say "and these all dropped out of your agent's position on the grid."
 -->
 
 ---
 layout: none
+title: agent_gym — principles wired
 ---
 
 <div class="diag-root">
   <div class="diag-header">
     <span class="prompt">$</span>
-    <span class="title-hd">agent_gym — the 5 principles wired</span>
-    <span class="principle">production · regulated finance · published 2026-05-05</span>
+    <span class="title-hd">agent_gym — all four principles, wired</span>
+    <span class="principle">Dixit &amp; Omran · production · regulated finance · 2026-05-05</span>
   </div>
 
-```mermaid {scale: 0.65}
-graph TB
-    subgraph Z1["Zone 1 — Constitution (versioned)"]
-        Y[YAML master data]
-        M[Markdown rules book]
-    end
-
-    subgraph Z2["Zone 2 — Runtime"]
-        AA[Acting Agent<br/>9-stage pipeline]
-        IA[Investigation Agent<br/>3-layer: det / cached / triple-check]
-        ALF[ALF Engine<br/>Tier 3→2→1 execution]
-    end
-
-    subgraph Z3["Zone 3 — Learning loop"]
-        CL[Case Loader] --> RD[Rule Discoverer]
-        RD --> IM[Impact Assessor] --> RW[Rule Writer]
-        SO[safe_rule_orchestrator.py<br/>Python safety loop]
-    end
-
-    Z1 --> Z2 --> Z3 --> Z1
-```
-
-  <div class="annotations">
-    <div class="ann"><span class="ann-key">Layer 1 det</span> → deterministic-first (P1)</div>
-    <div class="ann"><span class="ann-key">Triple-check</span> → asymmetric verification (P4)</div>
-    <div class="ann"><span class="ann-key">YAML + MD versioned</span> → version the rubric (P4)</div>
-    <div class="ann"><span class="ann-key">Python safety</span> → safety in code, not prompts</div>
+  <div class="quad-grid">
+    <div class="quad">
+      <div class="quad-head">
+        <span class="quad-num">1</span>
+        <span class="quad-title">DETERMINISTIC FIRST</span>
+      </div>
+      <ul class="quad-body">
+        <li>Rubric lives in two files (YAML + Markdown) — versioned in git, like code</li>
+        <li>Pure-Python checks run before any LLM judge fires</li>
+      </ul>
+    </div>
+    <div class="quad">
+      <div class="quad-head">
+        <span class="quad-num">2</span>
+        <span class="quad-title">NAME FAILURE MODES AT EVERY STAGE</span>
+      </div>
+      <ul class="quad-body">
+        <li>9-stage pipeline emits one structured artifact per stage</li>
+        <li>Each stage's failures scored separately — never collapsed to one end-scalar</li>
+      </ul>
+    </div>
+    <div class="quad">
+      <div class="quad-head">
+        <span class="quad-num">3</span>
+        <span class="quad-title">ASYMMETRIC VERIFICATION</span>
+      </div>
+      <ul class="quad-body">
+        <li>Suspected violations get triple-checked; compliant verdicts trusted once</li>
+        <li>Verification sequence enforced in Python, not the prompt — can't be skipped</li>
+      </ul>
+    </div>
+    <div class="quad">
+      <div class="quad-head">
+        <span class="quad-num">4</span>
+        <span class="quad-title">BUSINESS METRIC, NOT A PROXY</span>
+      </div>
+      <ul class="quad-body">
+        <li>Target: % of invoices needing no manual review</li>
+        <li>NOT "compliance score ≥ 80%" — the proxy the agent would game</li>
+      </ul>
+    </div>
   </div>
 
   <div class="tagline-gym">We didn't design it from these principles. We landed there iteratively. We paid the tuition. You don't have to.</div>
@@ -684,18 +662,48 @@ graph TB
 .prompt { color: var(--accent-green); font-size: 22px; }
 .title-hd { font-size: 30px; color: var(--text); font-weight: 600; }
 .principle { font-size: 16px; color: var(--text-muted); margin-left: auto; }
-.annotations {
+
+.quad-grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 24px;
-  font-size: 17px;
-  color: var(--text);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+.quad {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 12px 16px;
+  padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 0;
 }
-.ann-key { color: var(--accent-orange); font-weight: 600; }
+.quad-head { display: flex; align-items: baseline; gap: 12px; }
+.quad-num {
+  color: var(--accent-orange);
+  font-weight: 700;
+  font-size: 28px;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+.quad-title {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.quad-body {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  list-style: square;
+}
+.quad-body li { margin-bottom: 6px; }
+.quad-body li:last-child { margin-bottom: 0; }
+
 .tagline-gym {
   font-size: 20px;
   color: var(--accent-green);
@@ -707,21 +715,30 @@ graph TB
 </style>
 
 <!--
-# 16:30 — agent_gym callback
-"Briefly — a system my colleague and I shipped called agent_gym wires these principles together end-to-end. The rubric isn't a prompt. It's a YAML constitution plus a markdown rules book, both versioned in git like code.
-Deterministic checks run as Layer 1 before any LLM judge fires. Layer 3 triple-checks suspected violations but trusts compliant verdicts once — that's the asymmetric verification I described earlier, generalized. The safety loop is enforced in Python, not the prompt, so the LLM can't talk its way past it.
-We didn't design it from these principles. We landed there iteratively, over a year. Which is partly why I'm giving this talk. We paid the tuition. You don't have to."
+# 14:30 — agent_gym callback (walk the 4 quadrants in order)
+"Briefly — a system Pouya Omran and I shipped called agent_gym wires all four principles into one production architecture. Pouya built invoice processing — the system you've been hearing about for the last nine minutes. One slide, walk the quadrants.
+
+Top-left, deterministic first: the rubric lives in two files — YAML and Markdown — versioned in git like code. Pure-Python checks run before any LLM judge fires.
+
+Top-right, named failure modes at every stage: the 9-stage pipeline emits one structured artifact per stage. Each stage's failures are scored separately, never collapsed into one end-scalar.
+
+Bottom-left, asymmetric verification: suspected violations get triple-checked. Compliant verdicts trusted once. And the verification sequence is enforced in Python, not the prompt — it can't be skipped.
+
+Bottom-right, business metric: we optimize for the percentage of invoices needing no manual review. Not a compliance score the agent would learn to game.
+
+We didn't design it from these principles. We landed there iteratively, over a year. Which is partly why I'm here. We paid the tuition. You don't have to."
 -->
 
 ---
 layout: none
+title: Close — Evaluation Precedes Evolution
 ---
 
 <AnchorCard variant="closing" />
 
 <!--
-# 18:30 — Close (bookend): "Evaluation Precedes Evolution"
+# 16:30 — Close (bookend): "Evaluation Precedes Evolution"
 "If you take one thing from this: your agent is climbing whatever you point it at. Make sure you're pointing it at something worth climbing.
 Evaluation precedes evolution. Build the rubric first. The agent will follow.
-I'm Tanya. Slides will be on the conference site. Find me in the hallway and tell me about your rubrics. Q&A?"
+I'm Tanya. Invoice processing — the system I kept coming back to — was built with Pouya Omran. Find both of us in the hallway. Slides will be on the conference site. Q&A?"
 -->

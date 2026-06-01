@@ -17,10 +17,9 @@ defineProps<{ variant?: 'thesis' | 'closing' }>()
       <div class="sidebar-title">Rubric checklist</div>
       <ol>
         <li>Deterministic checks before semantic ones</li>
-        <li>Score failures explicitly</li>
-        <li>Multi-dimensional, tied to business metrics</li>
-        <li>Version the rubric itself</li>
-        <li>Keep it cheap</li>
+        <li>Name failure modes — score at every stage</li>
+        <li>Asymmetric verification budget</li>
+        <li>Tie to the business metric, not a proxy</li>
       </ol>
     </aside>
 
